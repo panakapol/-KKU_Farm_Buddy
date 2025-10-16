@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยินดีต้อนรับ | KKU Farm Buddy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <div class="form-wrapper">
+            <!-- Login Form (Default) -->
+            <div id="login-form-container" class="form-container active">
+                <div class="form-box">
+                    <div class="logo-container">
+                        <img src="https://i.imgur.com/gA3Qz3i.png" alt="KKU Farm Buddy Logo" class="logo">
+                    </div>
+                    <h2>เข้าสู่ระบบ</h2>
+                    <p class="subtitle">แพลตฟอร์มแบ่งปันไอเทมเกมสำหรับชาว มข.</p>
+                    
+                    <form id="kku-login-form">
+                        <div class="input-group">
+                            <label for="login-email">อีเมล</label>
+                            <input type="email" id="login-email" name="email" placeholder="ตัวอย่าง: name@kkumail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">รหัสผ่าน</label>
+                            <input type="password" id="login-password" name="password" placeholder="••••••••••" required>
+                        </div>
+                        
+                        <div id="login-error-message" class="error-message"></div>
+
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">เข้าสู่ระบบ</span>
+                            <span class="loader"></span>
+                        </button>
+                    </form>
+                    <p class="switch-form-text">ยังไม่มีบัญชี? <a href="#" id="show-register">สมัครสมาชิกที่นี่</a></p>
+                </div>
+            </div>
+
+            <!-- Register Form (Hidden by default) -->
+            <div id="register-form-container" class="form-container">
+                <div class="form-box">
+                    <div class="logo-container">
+                        <img src="https://i.imgur.com/gA3Qz3i.png" alt="KKU Farm Buddy Logo" class="logo">
+                    </div>
+                    <h2>สร้างบัญชีใหม่</h2>
+                    <p class="subtitle">เข้าร่วมชุมชนนักเล่นเกมชาว มข.</p>
+                    
+                    <form id="kku-register-form">
+                        <div class="input-group">
+                            <label for="register-username">ชื่อผู้ใช้ (Username)</label>
+                            <input type="text" id="register-username" name="username" placeholder="สำหรับแสดงในแพลตฟอร์ม" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-email">อีเมล (@kkumail.com เท่านั้น)</label>
+                            <input type="email" id="register-email" name="email" placeholder="ตัวอย่าง: name.s@kkumail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-password">สร้างรหัสผ่าน</label>
+                            <input type="password" id="register-password" name="password" placeholder="อย่างน้อย 6 ตัวอักษร" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="confirm-password">ยืนยันรหัสผ่าน</label>
+                            <input type="password" id="confirm-password" name="confirm_password" placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+                        </div>
+                        
+                        <div id="register-error-message" class="error-message"></div>
+
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">สมัครสมาชิก</span>
+                            <span class="loader"></span>
+                        </button>
+                    </form>
+                    <p class="switch-form-text">มีบัญชีอยู่แล้ว? <a href="#" id="show-login">กลับไปเข้าสู่ระบบ</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="background-overlay"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

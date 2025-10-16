@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | KKU Farm Buddy</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ===== Sidebar ===== -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://i.imgur.com/gA3Qz3i.png" alt="Logo" class="sidebar-logo">
+                <span class="sidebar-title">เพื่อนช่วยฟาร์ม</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>หน้าแรก</span>
+                </li>
+                <li class="menu-item" data-page="marketplace">
+                    <i class="fas fa-store"></i>
+                    <span>ตลาดแลกเปลี่ยน</span>
+                </li>
+                <li class="menu-item" data-page="lfg">
+                    <i class="fas fa-users"></i>
+                    <span>หาเพื่อนเล่น</span>
+                </li>
+                <li class="menu-item" data-page="events">
+                    <i class="fas fa-gamepad"></i>
+                    <span>มินิเกม</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>ออกจากระบบ</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- ===== Main Content ===== -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <h1 id="page-title">หน้าแรก</h1>
+                <div class="user-profile">
+                    <span id="username-display">Username</span>
+                    <img src="https://i.pravatar.cc/150" alt="User Avatar" id="user-avatar">
+                </div>
+            </header>
+
+            <!-- Page Content Area -->
+            <div class="page-wrapper">
+                
+                <!-- Page 1: Home -->
+                <section id="home-page" class="page active">
+                    <h2>ประกาศล่าสุด</h2>
+                    <div class="card-grid">
+                        <div class="post-card lfg-card">
+                            <div class="card-header"><span class="game-tag valorant">Valorant</span><span class="post-type lfg">หาเพื่อน</span></div>
+                            <div class="card-body"><h3>หาเพื่อนลงแรงค์ Gold-Plat</h3><p class="author">โดย: <a href="#">GamerKKU</a></p></div>
+                        </div>
+                        <div class="post-card trade-card">
+                            <div class="card-header"><span class="game-tag genshin">Genshin Impact</span><span class="post-type trade">ขอของ</span></div>
+                            <div class="card-body"><h3>ขาด Cor Lapis 20 อันครับ</h3><p class="author">โดย: <a href="#">ZhongliFan</a></p></div>
+                        </div>
+                         <div class="post-card event-card">
+                            <div class="card-header"><span class="game-tag kku">KKU E-Sports</span><span class="post-type event">กิจกรรม</span></div>
+                             <div class="card-body"><h3>แข่ง RoV ชิงทุนการศึกษา</h3><p class="author">โดย: <a href="#">ชมรม E-Sports</a></p></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Page 2: Marketplace -->
+                <section id="marketplace-page" class="page">
+                    <div class="action-bar">
+                        <input type="text" class="search-bar" placeholder="ค้นหาไอเทมหรือเกม...">
+                        <button class="btn-primary"><i class="fas fa-plus"></i> สร้างประกาศ</button>
+                    </div>
+                    <p class="placeholder-text">ที่นี่จะแสดงประกาศ ซื้อ/ขาย/แลกเปลี่ยน ทั้งหมด พร้อมระบบ Filter</p>
+                </section>
+
+                <!-- Page 3: Looking For Group (LFG) -->
+                <section id="lfg-page" class="page">
+                     <div class="action-bar">
+                        <input type="text" class="search-bar" placeholder="ค้นหาเกม หรือตำแหน่งที่ต้องการ...">
+                        <button class="btn-primary"><i class="fas fa-bullhorn"></i> ประกาศหาทีม</button>
+                    </div>
+                     <p class="placeholder-text">ที่นี่จะแสดงประกาศหาเพื่อนเล่นเกมโดยเฉพาะ</p>
+                </section>
+
+                <!-- Page 4: Events & Mini-game -->
+                <section id="events-page" class="page">
+                    <h2>มินิเกม: คลิกให้ไว!</h2>
+                    <div class="mini-game-container">
+                        <p>คลิกที่เป้าหมายให้เร็วที่สุดภายใน 10 วินาที!</p>
+                        <div id="game-area">
+                            <div id="target"></div>
+                        </div>
+                        <div class="game-stats">
+                            <span>คะแนน: <span id="score">0</span></span>
+                            <span>เวลา: <span id="time">10</span></span>
+                        </div>
+                        <button id="start-game-btn" class="btn-secondary">เริ่มเกม</button>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
